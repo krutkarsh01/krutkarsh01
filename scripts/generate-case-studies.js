@@ -562,8 +562,7 @@ function buildPage(cs, all) {
   <script>
     (function () {
       try {
-        var skip = sessionStorage.getItem('ku_preloader_seen') === '1' ||
-          (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var skip = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (skip) document.documentElement.classList.add('ku-skip-preloader');
       } catch (_) { }
     })();

@@ -57,8 +57,7 @@
   <script>
     (function () {
       try {
-        var skip = sessionStorage.getItem('ku_preloader_seen') === '1' ||
-          (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var skip = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (skip) document.documentElement.classList.add('ku-skip-preloader');
       } catch (_) { }
     })();
@@ -104,7 +103,7 @@
       </div>
     </div>
   </div>
-  <script src="/js/preloader.js?v=3" defer></script>
+  <script src="/js/preloader.js?v=4" defer></script>
   <!-- Universal Real Northern Lights Static Backdrop -->
   <div id="universal-aurora-backdrop" class="universal-aurora-backdrop" aria-hidden="true">
     <div class="aurora-sky-base"></div>

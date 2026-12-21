@@ -12,10 +12,16 @@
   var status = document.getElementById('kuPreloaderStatus');
   var flyLogo = document.getElementById('kuPreloaderFlyLogo');
 
-  var MIN_WAIT_MS = 900;
-  var MAX_WAIT_MS = 2600;
-  var REVEAL_MS = 1050;
-  var DOCK_MS = 900;
+  var isInternalNav = false;
+  try {
+    isInternalNav = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin;
+  } catch (_) { }
+
+  // Snappier beat for internal page switches; full beat on first landing
+  var MIN_WAIT_MS = isInternalNav ? 420 : 900;
+  var MAX_WAIT_MS = isInternalNav ? 1800 : 2600;
+  var REVEAL_MS = isInternalNav ? 820 : 1050;
+  var DOCK_MS = isInternalNav ? 720 : 900;
   var startTime = performance.now();
   var pageLoaded = document.readyState === 'complete';
   var revealStarted = false;
@@ -33,7 +39,6 @@
     var targetRect = navLogo.getBoundingClientRect();
     if (!targetRect.width || !targetRect.height) return false;
 
-    // Match the initial visual size of the SVG cutout monogram
     var startWidth = flyLogo.getBoundingClientRect().width || 180;
     var startCenterX = window.innerWidth / 2;
     var startCenterY = window.innerHeight / 2;
@@ -47,7 +52,6 @@
     document.documentElement.classList.add('ku-logo-in-flight');
     flyLogo.classList.add('is-visible');
 
-    // Force reflow before applying docking transform
     void flyLogo.offsetWidth;
 
     requestAnimationFrame(function () {
@@ -65,10 +69,6 @@
   function finish() {
     if (revealStarted) return;
     revealStarted = true;
-
-    try {
-      sessionStorage.setItem('ku_preloader_seen', '1');
-    } catch (_) { }
 
     if (bar) bar.style.width = '100%';
     if (pct) pct.textContent = '100%';
@@ -88,7 +88,7 @@
           if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
         }, 480);
       }, Math.max(Math.round(REVEAL_MS * 0.7), DOCK_MS));
-    }, 120);
+    }, 90);
   }
 
   function tick(now) {
