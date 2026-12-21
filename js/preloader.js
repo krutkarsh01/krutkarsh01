@@ -10,10 +10,12 @@
   var bar = document.getElementById('kuPreloaderBar');
   var pct = document.getElementById('kuPreloaderPercent');
   var status = document.getElementById('kuPreloaderStatus');
+  var flyLogo = document.getElementById('kuPreloaderFlyLogo');
 
   var MIN_WAIT_MS = 900;
   var MAX_WAIT_MS = 2600;
   var REVEAL_MS = 1050;
+  var DOCK_MS = 900;
   var startTime = performance.now();
   var pageLoaded = document.readyState === 'complete';
   var revealStarted = false;
@@ -22,6 +24,42 @@
     window.addEventListener('load', function () {
       pageLoaded = true;
     }, { once: true });
+  }
+
+  function startLogoDock() {
+    var navLogo = document.querySelector('.nl-monogram-img');
+    if (!flyLogo || !navLogo) return false;
+
+    var targetRect = navLogo.getBoundingClientRect();
+    if (!targetRect.width || !targetRect.height) return false;
+
+    // Match the initial visual size of the SVG cutout monogram
+    var startWidth = flyLogo.getBoundingClientRect().width || 180;
+    var startCenterX = window.innerWidth / 2;
+    var startCenterY = window.innerHeight / 2;
+    var targetCenterX = targetRect.left + targetRect.width / 2;
+    var targetCenterY = targetRect.top + targetRect.height / 2;
+
+    var dx = targetCenterX - startCenterX;
+    var dy = targetCenterY - startCenterY;
+    var scale = targetRect.width / startWidth;
+
+    document.documentElement.classList.add('ku-logo-in-flight');
+    flyLogo.classList.add('is-visible');
+
+    // Force reflow before applying docking transform
+    void flyLogo.offsetWidth;
+
+    requestAnimationFrame(function () {
+      flyLogo.classList.add('is-docking');
+      flyLogo.style.transform =
+        'translate(-50%, -50%) translate3d(' +
+        dx.toFixed(2) + 'px, ' +
+        dy.toFixed(2) + 'px, 0) scale(' +
+        scale.toFixed(4) + ')';
+    });
+
+    return true;
   }
 
   function finish() {
@@ -38,12 +76,18 @@
 
     setTimeout(function () {
       preloader.classList.add('is-revealing');
+      var docked = startLogoDock();
+
       setTimeout(function () {
+        if (docked) {
+          document.documentElement.classList.remove('ku-logo-in-flight');
+        }
         preloader.classList.add('is-done');
         setTimeout(function () {
+          document.documentElement.classList.remove('ku-logo-in-flight');
           if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
-        }, 500);
-      }, Math.round(REVEAL_MS * 0.68));
+        }, 480);
+      }, Math.max(Math.round(REVEAL_MS * 0.7), DOCK_MS));
     }, 120);
   }
 
