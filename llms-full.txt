@@ -64,3 +64,12 @@ Kumar Utkarsh is a Senior Business Analyst, AI Product Strategist, and Project M
 - **13 Verified Reviews (100% 5-Star / Recommended)** across 10 nations: USA (4), Spain (1), Switzerland (1), Germany/Serbia (1), UK (1), Netherlands (1), France (1), Israel (1), UAE (1), Australia (1).
 - Sources: 4 LinkedIn Executive Recommendations + 9 Trustpilot 5/5 Verified Reviews.
 - Direct Engagement: `< 4 Hours` typical response time; Consulting, Contract, and Full-Time models available.
+
+## 7. Standalone Flagship Case Study Pages (/case-studies/)
+1. [MEAX Delivery Marketplace](https://www.krutkarsh.com/case-studies/meax-delivery-marketplace/): 5-role logistics architecture, order lifecycle state machine, and RBAC matrix (Spain).
+2. [112 Veterinarios Multi-Clinic SaaS](https://www.krutkarsh.com/case-studies/112-veterinarios-saas/): Emergency triage queue, EHR pet records, and multi-clinic conflict locks (Spain).
+3. [QMA System MedTech SaaS](https://www.krutkarsh.com/case-studies/qma-system-medtech-saas/): Clinical dynamometry protocol tracking and FDA CFR Part 11 audit logging (USA).
+4. [El Manantial HOA PropTech](https://www.krutkarsh.com/case-studies/el-manantial-hoa-proptech/): 5-role HOA operations hub with SEPA debit automation and booking locks (Spain).
+5. [Team 1 Display Inventory ERP](https://www.krutkarsh.com/case-studies/team1-display-inventory-erp/): Date-range availability locks, conflict resolution, and warehouse dispatch checklists (USA / Lithuania).
+6. [Time for Tea HK](https://www.krutkarsh.com/case-studies/time-for-tea-hk/): Bilingual luxury hospitality e-commerce, lookbooks, and event booking flows (Hong Kong).
+7. [Industrial Cutting Tools USA](https://www.krutkarsh.com/case-studies/industrial-cutting-tools-usa/): OSHA compliance filtering, replacement blade subscriptions, and bulk RFQ calculator (USA).

@@ -19,6 +19,15 @@
 - [Verified Testimonials](https://www.krutkarsh.com/testimonials/): 13 verified LinkedIn recommendations and 5/5 Trustpilot client reviews across 10 nations.
 - [Contact & Booking](https://www.krutkarsh.com/contact/): Direct strategy call booking, project brief dispatch, and live availability status.
 
+## Flagship Architecture Case Studies
+- [MEAX Delivery Marketplace](https://www.krutkarsh.com/case-studies/meax-delivery-marketplace/): 5-sided on-demand logistics ecosystem (Spain) with 5-state dispatch lifecycle and unified commission ledger.
+- [112 Veterinarios Multi-Clinic SaaS](https://www.krutkarsh.com/case-studies/112-veterinarios-saas/): Multi-tenant veterinary emergency triage, EHR pet records, and scheduling platform (Spain).
+- [QMA System MedTech SaaS](https://www.krutkarsh.com/case-studies/qma-system-medtech-saas/): Clinical dynamometry software prototype for Aeverl Medical LLC with FDA CFR Part 11 audit logging (USA).
+- [El Manantial HOA PropTech](https://www.krutkarsh.com/case-studies/el-manantial-hoa-proptech/): 5-role residential operations hub with SEPA debit automation and maintenance escalation (Spain).
+- [Team 1 Display Inventory ERP](https://www.krutkarsh.com/case-studies/team1-display-inventory-erp/): Trade show asset reservation ERP (TSRS) with date-range availability locks and dispatch checklists (USA / Lithuania).
+- [Time for Tea HK](https://www.krutkarsh.com/case-studies/time-for-tea-hk/): Bilingual luxury tableware e-commerce and afternoon tea event styling portal (Hong Kong).
+- [Industrial Cutting Tools USA](https://www.krutkarsh.com/case-studies/industrial-cutting-tools-usa/): B2B OSHA safety knife catalog, blade subscriptions, and bulk RFQ calculator (USA).
+
 ## Executive Profile
 Kumar Utkarsh is a Senior Business Analyst and AI Product Strategist with over 6 years of enterprise experience delivering complex digital platforms, multi-sided marketplaces, and agentic AI architectures. He pioneered the "Living Specifications" methodology — building interactive, multi-role HTML prototypes before sprint kickoff — which cuts engineering rework by an audited 35% across 700+ delivered systems.
 
