@@ -10,6 +10,7 @@ const EXCLUDED_NAMES = new Set([
   '.DS_Store',
   'dist',
   'node_modules',
+  'demo',
   'doc',
   'public',
   'scripts',

@@ -16,6 +16,16 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/_astro/Layout.BgT8wDMR.css">
   <link rel="stylesheet" href="/css/bundle.min.css?v=5943">
+  <link rel="stylesheet" href="/css/preloader.css?v=1">
+  <script>
+    (function () {
+      try {
+        var skip = sessionStorage.getItem('ku_preloader_seen') === '1' ||
+          (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (skip) document.documentElement.classList.add('ku-skip-preloader');
+      } catch (_) { }
+    })();
+  </script>
   <link rel="canonical" href="https://www.krutkarsh.com/">
   <script>
     (function () {
@@ -190,6 +200,38 @@
 </head>
 
 <body class="home-page">
+  <noscript><style>.ku-preloader{display:none!important;}</style></noscript>
+  <div class="ku-preloader" id="kuPreloader" aria-hidden="true">
+    <svg class="ku-preloader-stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <mask id="kuPreloaderCutoutMask">
+          <rect width="1440" height="900" fill="#FFFFFF" />
+          <g class="ku-preloader-logo">
+            <image
+              href="/images/ku-monogram-white.png"
+              x="470"
+              y="328"
+              width="500"
+              height="242"
+              preserveAspectRatio="xMidYMid meet"
+              style="filter: invert(1);"
+            />
+          </g>
+        </mask>
+      </defs>
+      <rect width="1440" height="900" fill="#04070F" mask="url(#kuPreloaderCutoutMask)" />
+    </svg>
+    <div class="ku-preloader-hud">
+      <div class="ku-preloader-track">
+        <div class="ku-preloader-bar" id="kuPreloaderBar"></div>
+      </div>
+      <div class="ku-preloader-meta">
+        <span id="kuPreloaderStatus">Loading Portfolio</span>
+        <span class="ku-preloader-percent" id="kuPreloaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+  <script src="/js/preloader.js?v=1" defer></script>
   <!-- Universal Real Moving Northern Lights Aurora Engine (Matching Code of Sagar, Zero Lines, 60fps) -->
   <div id="universal-aurora-backdrop" class="universal-aurora-backdrop" aria-hidden="true">
     <div class="aurora-sky-base"></div>
