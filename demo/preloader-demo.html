@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>KU Logo Cutout Reveal Preloader Demo | PlanWithKumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #060913;
+      color: #F8FAFC;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Simulated background website (mirrors krutkarsh.com dark aurora aesthetic) */
+    .preview-site {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem clamp(1.25rem, 5vw, 4rem);
+      background:
+        radial-gradient(60% 50% at 18% 20%, rgba(0, 229, 255, 0.22), transparent 65%),
+        radial-gradient(55% 50% at 82% 28%, rgba(16, 185, 129, 0.18), transparent 60%),
+        radial-gradient(70% 55% at 50% 85%, rgba(99, 102, 241, 0.22), transparent 65%),
+        #070B16;
+      overflow: hidden;
+    }
+    .preview-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .preview-nav img { height: 26px; width: auto; display: block; }
+    .preview-brand { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; }
+    .preview-menu {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+    .preview-hero {
+      max-width: 820px;
+      margin: auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .preview-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: #67E8F9;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .preview-hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.08;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #FFFFFF 20%, #67E8F9 65%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .preview-hero p {
+      color: #CBD5E1;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      max-width: 60ch;
+      margin: 0 auto 2rem;
+    }
+
+    /* Demo control dock */
+    .demo-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(9, 14, 28, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(14px);
+    }
+    .demo-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .demo-btn:hover { border-color: #00E5FF; color: #FFFFFF; }
+    .demo-btn.primary {
+      background: linear-gradient(135deg, #00E5FF, #10B981);
+      color: #04101A;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .demo-btn.active {
+      border-color: #00E5FF;
+      background: rgba(0, 229, 255, 0.16);
+      color: #67E8F9;
+    }
+
+    /* ======================================================
+       KU LOGO CUTOUT REVEAL PRELOADER
+       Uses SVG <mask> to punch a literal transparent window
+       in the shape of the KU monogram straight through to the
+       live site behind it!
+       ====================================================== */
+    .ku-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: all;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ku-preloader.is-done {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ku-preloader svg.ku-mask-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ku-mask-logo {
+      transform-box: fill-box;
+      transform-origin: center center;
+      transform: scale(1);
+      will-change: transform;
+    }
+    .ku-preloader.is-revealing .ku-mask-logo {
+      transform: scale(34);
+      transition: transform var(--reveal-duration, 1.05s) cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    /* Optional subtle glowing outline around the cutout before zoom */
+    .ku-hud {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+      margin-top: min(26vh, 210px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .ku-preloader.is-revealing .ku-hud {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .ku-progress-track {
+      width: min(240px, 60vw);
+      height: 2px;
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .ku-progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00E5FF, #34D399, #818CF8);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.7);
+      transition: width 0.08s linear;
+    }
+    .ku-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: #94A3B8;
+      text-transform: uppercase;
+    }
+    .ku-percent {
+      color: #67E8F9;
+      font-weight: 700;
+      min-width: 3.2em;
+      text-align: right;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ku-preloader.is-revealing .ku-mask-logo {
+        transform: scale(1);
+        transition: none;
+      }
+      .ku-preloader { transition: opacity 0.15s ease; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Simulated Live Website Underneath -->
+  <div class="preview-site">
+    <nav class="preview-nav">
+      <img src="/images/ku-monogram-white-288w.webp" alt="KU Monogram">
+      <span class="preview-brand">PlanWithKumar</span>
+      <span class="preview-menu">MENU</span>
+    </nav>
+
+    <div class="preview-hero">
+      <div class="preview-eyebrow">Preview Behind Cutout Mask</div>
+      <h1>Architecting Intelligent Systems.<br>Translating Vision into Scalable Products.</h1>
+      <p>The live aurora hero, typography, and interactive 3D elements are visible straight through the KU monogram cutout as it scales open to reveal the full site.</p>
+    </div>
+
+    <div style="height: 60px;"></div>
+  </div>
+
+  <!-- Control Dock to Replay & Compare Presets -->
+  <div class="demo-controls" role="toolbar" aria-label="Preloader Demo Controls">
+    <button type="button" class="demo-btn active" data-preset="cinema">Cinema Zoom (1.05s)</button>
+    <button type="button" class="demo-btn" data-preset="fast">Fast Crisp (0.65s)</button>
+    <button type="button" class="demo-btn" data-preset="slow">Luxury Slow (1.45s)</button>
+    <button type="button" class="demo-btn primary" id="replayBtn">Replay Cutout Reveal</button>
+  </div>
+
+  <!-- KU Logo Cutout Preloader -->
+  <div class="ku-preloader" id="kuPreloader" aria-hidden="true">
+    <svg class="ku-mask-stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- White = opaque curtain, Dark = transparent cutout hole -->
+        <mask id="kuCutoutMask">
+          <rect width="1440" height="900" fill="#FFFFFF" />
+          <g class="ku-mask-logo" id="kuMaskLogo">
+            <!-- Invert white KU PNG to black so it punches a true hole through the curtain -->
+            <image
+              href="/images/ku-monogram-white.png"
+              x="470"
+              y="328"
+              width="500"
+              height="242"
+              preserveAspectRatio="xMidYMid meet"
+              style="filter: invert(1);"
+            />
+          </g>
+        </mask>
+      </defs>
+      <!-- Curtain Layer (punched by #kuCutoutMask) -->
+      <rect width="1440" height="900" fill="#04070F" mask="url(#kuCutoutMask)" />
+    </svg>
+
+    <div class="ku-hud" id="kuHud">
+      <div class="ku-progress-track">
+        <div class="ku-progress-bar" id="kuProgressBar"></div>
+      </div>
+      <div class="ku-meta">
+        <span id="kuStatusText">Loading Portfolio</span>
+        <span class="ku-percent" id="kuPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const preloader = document.getElementById('kuPreloader');
+      const bar = document.getElementById('kuProgressBar');
+      const pct = document.getElementById('kuPercent');
+      const status = document.getElementById('kuStatusText');
+      const replayBtn = document.getElementById('replayBtn');
+      const presetBtns = document.querySelectorAll('[data-preset]');
+
+      const PRESETS = {
+        cinema: { loadMs: 950, revealMs: 1050, label: 'Loading Portfolio' },
+        fast:   { loadMs: 550, revealMs: 650,  label: 'Initializing' },
+        slow:   { loadMs: 1250, revealMs: 1450, label: 'PlanWithKumar' }
+      };
+
+      let activePreset = 'cinema';
+      let rafId = null;
+      let timers = [];
+
+      function clearAll() {
+        if (rafId) cancelAnimationFrame(rafId);
+        timers.forEach((t) => clearTimeout(t));
+        timers = [];
+      }
+
+      function playDemo() {
+        clearAll();
+        const cfg = PRESETS[activePreset];
+        preloader.style.setProperty('--reveal-duration', cfg.revealMs + 'ms');
+        preloader.classList.remove('is-revealing', 'is-done');
+        bar.style.width = '0%';
+        pct.textContent = '0%';
+        status.textContent = cfg.label;
+
+        // Force reflow so transform resets cleanly
+        void preloader.offsetWidth;
+
+        const start = performance.now();
+        function tick(now) {
+          const t = Math.min(1, (now - start) / cfg.loadMs);
+          // Smooth ease-out progress feel
+          const eased = 1 - Math.pow(1 - t, 3);
+          const value = Math.round(eased * 100);
+          bar.style.width = value + '%';
+          pct.textContent = value + '%';
+
+          if (t < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            status.textContent = 'Ready';
+            timers.push(setTimeout(() => {
+              preloader.classList.add('is-revealing');
+              timers.push(setTimeout(() => {
+                preloader.classList.add('is-done');
+              }, Math.round(cfg.revealMs * 0.68)));
+            }, 140));
+          }
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePreset = btn.dataset.preset;
+          playDemo();
+        });
+      });
+
+      replayBtn.addEventListener('click', playDemo);
+      playDemo();
+    })();
+  </script>
+</body>
+</html>
