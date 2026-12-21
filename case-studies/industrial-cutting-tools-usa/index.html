@@ -45,7 +45,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the portal accelerate industrial B2B purchasing?","acceptedAnswer":{"@type":"Answer","text":"Procurement managers can filter directly by OSHA safety compliance specifications, view training sheets inline, and generate structured bulk quote requests through an instant quotation calculator rather than handling manual POs."}},{"@type":"Question","name":"Does the specification support recurring blade replenishment?","acceptedAnswer":{"@type":"Answer","text":"Yes. The platform models replacement blade subscriptions alongside one-time bulk orders so facilities can standardize ongoing safety knife supply."}}]}</script>
   <style>
     html, body { overflow-x: clip; }
-    .cs-shell { padding: 5.5rem 0 4.5rem; position: relative; z-index: 2; }
+    main.cs-shell { padding: clamp(88px, 7vw, 98px) 0 4rem !important; margin-top: 0 !important; position: relative; z-index: 2; }
     .cs-con { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.25rem); }
 
     /* Reset global fixed nav rule strictly for breadcrumb */
@@ -71,7 +71,7 @@
       font-size: 0.74rem;
       letter-spacing: 0.04em;
       color: #94A3B8;
-      margin: 0 0 1.4rem;
+      margin: 0 0 1.1rem !important;
     }
     nav.cs-breadcrumb a { color: #00E5FF; text-decoration: none; transition: opacity 0.2s ease; }
     nav.cs-breadcrumb a:hover { opacity: 0.8; text-decoration: underline; }
@@ -368,7 +368,7 @@
 
     @media (max-width: 960px) {
       .cs-hero-grid, .cs-kpi-grid, .cs-sections-grid, .cs-related-grid { grid-template-columns: 1fr; }
-      .cs-shell { padding: 5.2rem 0 3.25rem; }
+      main.cs-shell { padding: 84px 0 3.25rem !important; }
       .cs-hero-grid { padding: 1.25rem; }
       .cs-media-frame { aspect-ratio: 16 / 10; }
     }

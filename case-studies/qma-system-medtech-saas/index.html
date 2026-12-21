@@ -45,7 +45,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who was the QMA System MedTech prototype designed for?","acceptedAnswer":{"@type":"Answer","text":"QMA System (Quantitative Muscle Assessment) was designed for Aeverl Medical LLC in the United States to support clinical researchers running neuromuscular trials and isometric muscle strength assessments."}},{"@type":"Question","name":"What compliance considerations were modeled in the QMA System?","acceptedAnswer":{"@type":"Answer","text":"The functional specification modeled FDA CFR Part 11 compliant audit logging alongside standardized clinical protocol guidance and repeatable sensor data capture workflows."}}]}</script>
   <style>
     html, body { overflow-x: clip; }
-    .cs-shell { padding: 5.5rem 0 4.5rem; position: relative; z-index: 2; }
+    main.cs-shell { padding: clamp(88px, 7vw, 98px) 0 4rem !important; margin-top: 0 !important; position: relative; z-index: 2; }
     .cs-con { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.25rem); }
 
     /* Reset global fixed nav rule strictly for breadcrumb */
@@ -71,7 +71,7 @@
       font-size: 0.74rem;
       letter-spacing: 0.04em;
       color: #94A3B8;
-      margin: 0 0 1.4rem;
+      margin: 0 0 1.1rem !important;
     }
     nav.cs-breadcrumb a { color: #00E5FF; text-decoration: none; transition: opacity 0.2s ease; }
     nav.cs-breadcrumb a:hover { opacity: 0.8; text-decoration: underline; }
@@ -368,7 +368,7 @@
 
     @media (max-width: 960px) {
       .cs-hero-grid, .cs-kpi-grid, .cs-sections-grid, .cs-related-grid { grid-template-columns: 1fr; }
-      .cs-shell { padding: 5.2rem 0 3.25rem; }
+      main.cs-shell { padding: 84px 0 3.25rem !important; }
       .cs-hero-grid { padding: 1.25rem; }
       .cs-media-frame { aspect-ratio: 16 / 10; }
     }
