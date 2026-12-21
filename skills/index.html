@@ -51,9 +51,58 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.krutkarsh.com/"}, {"@type": "ListItem", "position": 2, "name": "Skills & Architecture", "item": "https://www.krutkarsh.com/skills/"}]}</script>
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
   <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full LLM Context">
+  <link rel="stylesheet" href="/css/preloader.css?v=3">
+  <script>
+    (function () {
+      try {
+        var skip = sessionStorage.getItem('ku_preloader_seen') === '1' ||
+          (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (skip) document.documentElement.classList.add('ku-skip-preloader');
+      } catch (_) { }
+    })();
+  </script>
 </head>
 
 <body>
+  <noscript><style>.ku-preloader{display:none!important;}</style></noscript>
+  <div class="ku-preloader" id="kuPreloader" aria-hidden="true">
+    <svg class="ku-preloader-stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <mask id="kuPreloaderCutoutMask">
+          <rect width="1440" height="900" fill="#FFFFFF" />
+          <g class="ku-preloader-logo">
+            <image
+              href="/images/ku-monogram-white.png"
+              x="630"
+              y="406"
+              width="180"
+              height="87"
+              preserveAspectRatio="xMidYMid meet"
+              style="filter: invert(1);"
+            />
+          </g>
+        </mask>
+      </defs>
+      <rect width="1440" height="900" fill="#04070F" mask="url(#kuPreloaderCutoutMask)" />
+    </svg>
+    <img
+      src="/images/ku-monogram-white.png"
+      alt=""
+      class="ku-preloader-fly-logo"
+      id="kuPreloaderFlyLogo"
+      aria-hidden="true"
+    >
+    <div class="ku-preloader-hud">
+      <div class="ku-preloader-track">
+        <div class="ku-preloader-bar" id="kuPreloaderBar"></div>
+      </div>
+      <div class="ku-preloader-meta">
+        <span id="kuPreloaderStatus">Loading ...</span>
+        <span class="ku-preloader-percent" id="kuPreloaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+  <script src="/js/preloader.js?v=3" defer></script>
   <!-- Universal Real Northern Lights Static Backdrop -->
   <div id="universal-aurora-backdrop" class="universal-aurora-backdrop" aria-hidden="true">
     <div class="aurora-sky-base"></div>
