@@ -2109,8 +2109,10 @@
           style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1.25rem;">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #94A3B8;">Best experienced on
             Desktop/Laptop display</span>
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <a href="/prototypes/" class="btn btn-primary btn-sm"
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <a href="#" id="pmodal-case-study" class="btn btn-primary btn-sm"
+              style="display: none !important; padding: 0.45rem 1.2rem; font-size: 0.85rem;">Read Case Study ↗</a>
+            <a href="/prototypes/" class="btn btn-secondary btn-sm"
               style="padding: 0.45rem 1.2rem; font-size: 0.85rem;">Explore All Prototypes ↗</a>
             <button type="button" class="btn btn-secondary btn-sm" onclick="closeProtoModal()"
               style="padding: 0.45rem 1.2rem; font-size: 0.85rem;">Close Specification</button>
@@ -2263,6 +2265,24 @@
           var elSolution = document.getElementById('pmodal-solution');
           var specsWrap = document.getElementById('pmodal-specs');
           var linksWrap = document.getElementById('pmodal-links');
+          var caseStudyBtn = document.getElementById('pmodal-case-study');
+          var caseStudyMap = {
+            meax: '/case-studies/meax-delivery-marketplace/',
+            veterinarios: '/case-studies/112-veterinarios-saas/',
+            qmasystem: '/case-studies/qma-system-medtech-saas/',
+            elmanantial: '/case-studies/el-manantial-hoa-proptech/',
+            team1display: '/case-studies/team1-display-inventory-erp/',
+            timeforteahk: '/case-studies/time-for-tea-hk/',
+            industrialcuttingtools: '/case-studies/industrial-cutting-tools-usa/'
+          };
+          if (caseStudyBtn) {
+            if (caseStudyMap[id]) {
+              caseStudyBtn.href = caseStudyMap[id];
+              caseStudyBtn.style.setProperty('display', 'inline-flex', 'important');
+            } else {
+              caseStudyBtn.style.setProperty('display', 'none', 'important');
+            }
+          }
 
           if (elTag) elTag.textContent = p.tag;
           if (elFlag) elFlag.textContent = p.flag;

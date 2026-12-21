@@ -44,40 +44,333 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.krutkarsh.com/"},{"@type":"ListItem","position":2,"name":"Interactive Prototypes","item":"https://www.krutkarsh.com/prototypes/"},{"@type":"ListItem","position":3,"name":"QMA System MedTech SaaS","item":"https://www.krutkarsh.com/case-studies/qma-system-medtech-saas/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who was the QMA System MedTech prototype designed for?","acceptedAnswer":{"@type":"Answer","text":"QMA System (Quantitative Muscle Assessment) was designed for Aeverl Medical LLC in the United States to support clinical researchers running neuromuscular trials and isometric muscle strength assessments."}},{"@type":"Question","name":"What compliance considerations were modeled in the QMA System?","acceptedAnswer":{"@type":"Answer","text":"The functional specification modeled FDA CFR Part 11 compliant audit logging alongside standardized clinical protocol guidance and repeatable sensor data capture workflows."}}]}</script>
   <style>
-    .cs-shell { padding: 7rem 0 4rem; }
-    nav.cs-breadcrumb { position: static !important; top: auto !important; left: auto !important; right: auto !important; height: auto !important; width: auto !important; padding: 0 !important; background: transparent !important; border: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; z-index: auto !important; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.8rem; color: #94A3B8; margin-bottom: 1.5rem; }
-    nav.cs-breadcrumb a { color: #00E5FF; text-decoration: none; }
-    nav.cs-breadcrumb a:hover { text-decoration: underline; }
-    .cs-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; margin-bottom: 3rem; }
-    .cs-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.08); color: #7DD3FC; font-family: 'Space Mono', monospace; font-size: 0.78rem; margin-bottom: 1rem; }
-    .cs-title { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.12; color: #F8FAFC; margin: 0 0 1rem; }
-    .cs-summary { font-size: 1.06rem; line-height: 1.7; color: #CBD5E1; margin: 0 0 1.5rem; max-width: 62ch; }
-    .cs-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .cs-media-frame { border-radius: 18px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(15, 23, 42, 0.7); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
-    .cs-media-frame img { display: block; width: 100%; height: auto; }
-    .cs-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 3rem; }
-    .cs-card { padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(148, 163, 184, 0.18); background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(10px); }
-    .cs-card h2, .cs-card h3 { font-family: 'Outfit', sans-serif; color: #F8FAFC; margin: 0 0 0.75rem; }
-    .cs-card-label { display: block; font-family: 'Space Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #38BDF8; margin-bottom: 0.5rem; }
-    .cs-card p { color: #CBD5E1; line-height: 1.65; margin: 0; }
-    .cs-sections-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; }
-    .cs-list { margin: 0; padding-left: 1.25rem; color: #CBD5E1; line-height: 1.75; }
-    .cs-list li { margin-bottom: 0.5rem; }
-    .cs-links-band { margin-bottom: 2.5rem; }
-    .cs-faq { margin-bottom: 3rem; }
-    .cs-faq-item { border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; background: rgba(15, 23, 42, 0.55); }
-    .cs-faq-item summary { cursor: pointer; font-weight: 600; color: #F8FAFC; font-family: 'Outfit', sans-serif; }
-    .cs-faq-item p { margin: 0.75rem 0 0; color: #CBD5E1; line-height: 1.65; }
-    .cs-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1rem; }
-    .cs-related-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(15, 23, 42, 0.55); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
-    .cs-related-card:hover { border-color: #00E5FF; transform: translateY(-2px); }
-    .cs-related-meta { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: #94A3B8; }
-    .cs-related-card h3 { margin: 0; color: #F8FAFC; font-family: 'Outfit', sans-serif; font-size: 1.1rem; }
-    .cs-related-cta { margin-top: auto; color: #00E5FF; font-size: 0.9rem; font-weight: 600; }
-    @media (max-width: 900px) {
+    html, body { overflow-x: clip; }
+    .cs-shell { padding: 5.5rem 0 4.5rem; position: relative; z-index: 2; }
+    .cs-con { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.25rem); }
+
+    /* Reset global fixed nav rule strictly for breadcrumb */
+    nav.cs-breadcrumb {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      height: auto !important;
+      width: auto !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      z-index: auto !important;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      color: #94A3B8;
+      margin: 0 0 1.4rem;
+    }
+    nav.cs-breadcrumb a { color: #00E5FF; text-decoration: none; transition: opacity 0.2s ease; }
+    nav.cs-breadcrumb a:hover { opacity: 0.8; text-decoration: underline; }
+
+    /* Hero dossier layout */
+    .cs-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(1.75rem, 3.5vw, 3rem);
+      align-items: center;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border-radius: 22px;
+      background: rgba(3, 12, 16, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 1.75rem;
+    }
+    .cs-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+    .cs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      background: rgba(0, 229, 255, 0.08);
+      color: #67E8F9;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cs-badge--subtle {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #E2E8F0;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+    .cs-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+      margin: 0 0 1rem;
+    }
+    .cs-summary {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: #CBD5E1;
+      margin: 0 0 1.5rem;
+      max-width: 60ch;
+    }
+    .cs-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+    /* Media frame tuned to match clean dossier presentation */
+    .cs-media-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      background: rgba(6, 16, 22, 0.9);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+      aspect-ratio: 16 / 10;
+    }
+    .cs-media-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Problem / Solution / Outcome strip matching modal style */
+    .cs-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+    .cs-dossier-box {
+      padding: 1.35rem 1.45rem;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      background: rgba(3, 12, 16, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .cs-dossier-box--problem {
+      border-color: rgba(248, 113, 113, 0.34);
+      background: rgba(24, 10, 14, 0.72);
+    }
+    .cs-dossier-box--solution {
+      border-color: rgba(52, 211, 153, 0.34);
+      background: rgba(6, 24, 20, 0.72);
+    }
+    .cs-dossier-box--outcome {
+      border-color: rgba(0, 229, 255, 0.32);
+      background: rgba(5, 20, 28, 0.72);
+    }
+    .cs-card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #00E5FF;
+      margin-bottom: 0.65rem;
+    }
+    .cs-dossier-box--problem .cs-card-label { color: #FCA5A5; }
+    .cs-dossier-box--solution .cs-card-label { color: #6EE7B7; }
+    .cs-dossier-box p {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: #E2E8F0;
+      margin: 0;
+    }
+
+    /* Main two-column architecture cards */
+    .cs-sections-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .cs-card {
+      padding: clamp(1.35rem, 2.5vw, 1.85rem);
+      border-radius: 18px;
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      background: rgba(3, 12, 16, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .cs-card h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 700;
+      color: #F8FAFC;
+      margin: 0 0 1.1rem;
+    }
+    .cs-card p { color: #CBD5E1; line-height: 1.65; margin: 0; font-size: 0.95rem; }
+
+    /* Numbered workflow timeline */
+    .cs-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+    .cs-step {
+      display: grid;
+      grid-template-columns: 2.1rem 1fr;
+      gap: 0.85rem;
+      align-items: start;
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .cs-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: #67E8F9;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .cs-step p { color: #CBD5E1; font-size: 0.92rem; line-height: 1.58; margin: 0.12rem 0 0; }
+
+    /* Deliverables checklist */
+    .cs-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+    .cs-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.045);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      color: #E2E8F0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .cs-check-icon { color: #34D399; font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* Launch live sub-systems pill bar matching modal */
+    .cs-links-band { margin-bottom: 1.75rem; }
+    .cs-pill-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .cs-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      background: rgba(0, 229, 255, 0.06);
+      color: #E2E8F0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .cs-pill-btn:hover {
+      border-color: #00E5FF;
+      background: rgba(0, 229, 255, 0.16);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .cs-pill-btn--live {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(52, 211, 153, 0.22));
+      border-color: #00E5FF;
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.2);
+    }
+
+    /* FAQ section */
+    .cs-faq { margin-bottom: 2.25rem; }
+    .cs-faq-item {
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      border-radius: 14px;
+      padding: 1.05rem 1.25rem;
+      margin-bottom: 0.7rem;
+      background: rgba(3, 12, 16, 0.74);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease;
+    }
+    .cs-faq-item[open] { border-color: rgba(0, 229, 255, 0.4); }
+    .cs-faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #F8FAFC;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .cs-faq-item summary::-webkit-details-marker { display: none; }
+    .cs-faq-item summary::after {
+      content: '+';
+      color: #00E5FF;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .cs-faq-item[open] summary::after { content: '-'; }
+    .cs-faq-item p { margin: 0.75rem 0 0; color: #CBD5E1; line-height: 1.65; font-size: 0.94rem; }
+
+    /* Related case studies ring */
+    .cs-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; margin-top: 1rem; }
+    .cs-related-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.25rem 1.35rem;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      background: rgba(3, 12, 16, 0.74);
+      backdrop-filter: blur(12px);
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cs-related-card:hover {
+      border-color: #00E5FF;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 229, 255, 0.12);
+    }
+    .cs-related-meta { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: #94A3B8; letter-spacing: 0.04em; }
+    .cs-related-card h3 { margin: 0; color: #F8FAFC; font-family: 'Outfit', sans-serif; font-size: 1.08rem; }
+    .cs-related-cta { margin-top: auto; padding-top: 0.35rem; color: #00E5FF; font-size: 0.86rem; font-weight: 600; }
+
+    @media (max-width: 960px) {
       .cs-hero-grid, .cs-kpi-grid, .cs-sections-grid, .cs-related-grid { grid-template-columns: 1fr; }
-      .cs-shell { padding: 6rem 0 3rem; }
-      .cs-eyebrow { border-radius: 10px; font-size: 0.72rem; line-height: 1.4; }
+      .cs-shell { padding: 5.2rem 0 3.25rem; }
+      .cs-hero-grid { padding: 1.25rem; }
+      .cs-media-frame { aspect-ratio: 16 / 10; }
     }
   </style>
   <link rel="stylesheet" href="/css/preloader.css?v=3">
@@ -204,7 +497,7 @@
   </div>
   
   <main id="main-content" class="cs-shell">
-    <div class="con">
+    <div class="cs-con">
       <nav class="cs-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span aria-hidden="true">/</span>
@@ -215,11 +508,15 @@
 
       <header class="cs-hero-grid">
         <div>
-          <div class="cs-eyebrow">🇺🇸 USA | MedTech SaaS &amp; Clinical Dynamometry | Clinical Research Portal</div>
-          <h1 class="cs-title">QMA System: Clinical Dynamometry &amp; MedTech SaaS</h1>
+          <div class="cs-badges">
+            <span class="cs-badge">MedTech SaaS &amp; Clinical Dynamometry</span>
+            <span class="cs-badge cs-badge--subtle">🇺🇸 USA</span>
+            <span class="cs-badge cs-badge--subtle">Clinical Research Portal</span>
+          </div>
+          <h1 class="cs-title">QMA System:<br><span class="gradient-text">Clinical Dynamometry &amp; MedTech SaaS</span></h1>
           <p class="cs-summary">Clinical software prototype and functional specification designed for Aeverl Medical LLC to standardize neuromuscular trial protocols, isometric muscle strength measurement, and FDA CFR Part 11 audit logging.</p>
           <div class="cs-hero-actions">
-            <a href="#live-prototypes" class="btn btn-primary"><span>Open Live Prototypes ↓</span></a>
+            <a href="#live-prototypes" class="btn btn-primary"><span>Launch Prototypes ↓</span></a>
             <a href="/contact/#book" class="btn btn-secondary"><span>Discuss a Similar Project ↗</span></a>
           </div>
         </div>
@@ -229,16 +526,16 @@
       </header>
 
       <section class="cs-kpi-grid" aria-label="Case study summary">
-        <div class="cs-card">
-          <span class="cs-card-label">Problem</span>
+        <div class="cs-dossier-box cs-dossier-box--problem">
+          <span class="cs-card-label">⚠️ The Problem Solved</span>
           <p>Clinical researchers struggled with fragmented muscle strength data and manual protocol logging across multi-site trial cohorts.</p>
         </div>
-        <div class="cs-card">
-          <span class="cs-card-label">Solution Architecture</span>
+        <div class="cs-dossier-box cs-dossier-box--solution">
+          <span class="cs-card-label">✅ Architectural Solution</span>
           <p>Unified dynamometry tracking platform with real-time protocol guidance, sensor data capture workflows, and standardized clinical reporting.</p>
         </div>
-        <div class="cs-card">
-          <span class="cs-card-label">Outcome</span>
+        <div class="cs-dossier-box cs-dossier-box--outcome">
+          <span class="cs-card-label">🎯 Measured Outcome</span>
           <p>Aligned researchers and engineering on regulated data capture, patient cohort tracking, and auditable clinical reporting workflows.</p>
         </div>
       </section>
@@ -247,35 +544,35 @@
         <article class="cs-card">
           <span class="cs-card-label">End-to-End Flow</span>
           <h2>System Architecture &amp; Workflows</h2>
-          <ol class="cs-list">
-          <li><strong>Step 1:</strong> Researchers initialize patient profiles and assign standardized neuromuscular trial protocols.</li>
-          <li><strong>Step 2:</strong> Guided session screens walk clinicians step-by-step through isometric muscle strength assessments.</li>
-          <li><strong>Step 3:</strong> Sensor measurement capture logs structured readings with calibration verification context.</li>
-          <li><strong>Step 4:</strong> Audit trail logic tracks modifications and exports aligned with FDA CFR Part 11 compliance expectations.</li>
-          <li><strong>Step 5:</strong> Standardized reporting aggregates cohort trends for longitudinal clinical review.</li>
+          <ol class="cs-steps">
+          <li class="cs-step"><span class="cs-step-num">01</span><p>Researchers initialize patient profiles and assign standardized neuromuscular trial protocols.</p></li>
+          <li class="cs-step"><span class="cs-step-num">02</span><p>Guided session screens walk clinicians step-by-step through isometric muscle strength assessments.</p></li>
+          <li class="cs-step"><span class="cs-step-num">03</span><p>Sensor measurement capture logs structured readings with calibration verification context.</p></li>
+          <li class="cs-step"><span class="cs-step-num">04</span><p>Audit trail logic tracks modifications and exports aligned with FDA CFR Part 11 compliance expectations.</p></li>
+          <li class="cs-step"><span class="cs-step-num">05</span><p>Standardized reporting aggregates cohort trends for longitudinal clinical review.</p></li>
           </ol>
         </article>
         <article class="cs-card">
           <span class="cs-card-label">Living Specifications</span>
           <h2>Key Deliverables Produced</h2>
-          <ul class="cs-list">
-          <li>Interactive Clinical Software HTML Prototype</li>
-          <li>Standardized Neuromuscular Trial Protocol Workflows</li>
-          <li>Isometric Strength &amp; Sensor Data Capture Specifications</li>
-          <li>FDA CFR Part 11 Compliant Audit Logging Requirements</li>
-          <li>Cohort Patient Tracking &amp; Clinical Reporting Views</li>
+          <ul class="cs-checklist">
+          <li><span class="cs-check-icon" aria-hidden="true">✓</span><span>Interactive Clinical Software HTML Prototype</span></li>
+          <li><span class="cs-check-icon" aria-hidden="true">✓</span><span>Standardized Neuromuscular Trial Protocol Workflows</span></li>
+          <li><span class="cs-check-icon" aria-hidden="true">✓</span><span>Isometric Strength &amp; Sensor Data Capture Specifications</span></li>
+          <li><span class="cs-check-icon" aria-hidden="true">✓</span><span>FDA CFR Part 11 Compliant Audit Logging Requirements</span></li>
+          <li><span class="cs-check-icon" aria-hidden="true">✓</span><span>Cohort Patient Tracking &amp; Clinical Reporting Views</span></li>
           </ul>
-          <p style="margin-top: 1rem;">Built using Kumar Utkarsh's <a href="/process/" style="color: #00E5FF;">8-Step Documentation-First Process</a> so stakeholders validate clickable flows before sprint kickoff.</p>
+          <p style="margin-top: 1.15rem;">Built using Kumar Utkarsh's <a href="/process/" style="color: #00E5FF; font-weight: 600;">8-Step Documentation-First Process</a> so stakeholders validate clickable flows before sprint kickoff.</p>
         </article>
       </section>
 
       <section id="live-prototypes" class="cs-card cs-links-band">
-        <span class="cs-card-label">Interactive Sandbox</span>
-        <h2>Explore Live Role-Based Prototypes</h2>
-        <p style="margin-bottom: 1.25rem;">Open any live interactive prototype below to inspect the user flows, role permissions, and screens modeled for QMA System MedTech SaaS.</p>
-        <div class="cs-hero-actions">
-          <a href="https://qmasystem.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>Live Site: qmasystem.com ↗</span></a>
-          <a href="https://qmasystem.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>Clinical Software Demo ↗</span></a>
+        <span class="cs-card-label">Launch Live Multi-Role Sub-Systems</span>
+        <h2>Explore Interactive Prototypes</h2>
+        <p style="margin-bottom: 1.15rem;">Open any live interactive prototype below to inspect the user flows, role permissions, and screens modeled for QMA System MedTech SaaS.</p>
+        <div class="cs-pill-row">
+          <a href="https://qmasystem.com" target="_blank" rel="noopener noreferrer" class="cs-pill-btn cs-pill-btn--live">Live Site: qmasystem.com ↗</a>
+          <a href="https://qmasystem.netlify.app/" target="_blank" rel="noopener noreferrer" class="cs-pill-btn">Clinical Software Demo ↗</a>
         </div>
       </section>
 
@@ -295,7 +592,7 @@
       <section aria-label="Related Case Studies">
         <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.75rem;">
           <h2 style="font-family: 'Outfit', sans-serif; color: #F8FAFC; margin: 0;">More Flagship Case Studies</h2>
-          <a href="/prototypes/" style="color: #00E5FF; text-decoration: none; font-weight: 600;">View All 17 Prototypes ↗</a>
+          <a href="/prototypes/" style="color: #00E5FF; text-decoration: none; font-weight: 600; font-size: 0.92rem;">View All 17 Prototypes ↗</a>
         </div>
         <div class="cs-related-grid">
           <a href="/case-studies/meax-delivery-marketplace/" class="cs-related-card">
