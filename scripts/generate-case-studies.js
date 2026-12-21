@@ -5,46 +5,7 @@ const ROOT = path.resolve(__dirname, '..');
 const ABOUT_HTML = fs.readFileSync(path.join(ROOT, 'about/index.html'), 'utf8');
 
 // Extract shared nav/backdrop/menu overlay and footer from about/index.html
-const bodyStartIdx = ABOUT_HTML.indexOf('<body>
-  <noscript><style>.ku-preloader{display:none!important;}</style></noscript>
-  <div class="ku-preloader" id="kuPreloader" aria-hidden="true">
-    <svg class="ku-preloader-stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <mask id="kuPreloaderCutoutMask">
-          <rect width="1440" height="900" fill="#FFFFFF" />
-          <g class="ku-preloader-logo">
-            <image
-              href="/images/ku-monogram-white.png"
-              x="630"
-              y="406"
-              width="180"
-              height="87"
-              preserveAspectRatio="xMidYMid meet"
-              style="filter: invert(1);"
-            />
-          </g>
-        </mask>
-      </defs>
-      <rect width="1440" height="900" fill="#04070F" mask="url(#kuPreloaderCutoutMask)" />
-    </svg>
-    <img
-      src="/images/ku-monogram-white.png"
-      alt=""
-      class="ku-preloader-fly-logo"
-      id="kuPreloaderFlyLogo"
-      aria-hidden="true"
-    >
-    <div class="ku-preloader-hud">
-      <div class="ku-preloader-track">
-        <div class="ku-preloader-bar" id="kuPreloaderBar"></div>
-      </div>
-      <div class="ku-preloader-meta">
-        <span id="kuPreloaderStatus">Loading ...</span>
-        <span class="ku-preloader-percent" id="kuPreloaderPercent">0%</span>
-      </div>
-    </div>
-  </div>
-  <script src="/js/preloader.js?v=3" defer></script>') + '<body>'.length;
+const bodyStartIdx = ABOUT_HTML.indexOf('<body>') + '<body>'.length;
 const mainStartIdx = ABOUT_HTML.indexOf('<main id="main-content">');
 const footerStartIdx = ABOUT_HTML.indexOf('<footer class="ku-site-footer"');
 const footerEndIdx = ABOUT_HTML.indexOf('</footer>', footerStartIdx) + '</footer>'.length;
@@ -562,9 +523,9 @@ function buildPage(cs, all) {
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
   <style>
     .cs-shell { padding: 7rem 0 4rem; }
-    .cs-breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.8rem; color: #94A3B8; margin-bottom: 1.5rem; }
-    .cs-breadcrumb a { color: #00E5FF; text-decoration: none; }
-    .cs-breadcrumb a:hover { text-decoration: underline; }
+    nav.cs-breadcrumb { position: static !important; top: auto !important; left: auto !important; right: auto !important; height: auto !important; width: auto !important; padding: 0 !important; background: transparent !important; border: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; z-index: auto !important; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.8rem; color: #94A3B8; margin-bottom: 1.5rem; }
+    nav.cs-breadcrumb a { color: #00E5FF; text-decoration: none; }
+    nav.cs-breadcrumb a:hover { text-decoration: underline; }
     .cs-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; margin-bottom: 3rem; }
     .cs-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.08); color: #7DD3FC; font-family: 'Space Mono', monospace; font-size: 0.78rem; margin-bottom: 1rem; }
     .cs-title { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.12; color: #F8FAFC; margin: 0 0 1rem; }
@@ -594,6 +555,7 @@ function buildPage(cs, all) {
     @media (max-width: 900px) {
       .cs-hero-grid, .cs-kpi-grid, .cs-sections-grid, .cs-related-grid { grid-template-columns: 1fr; }
       .cs-shell { padding: 6rem 0 3rem; }
+      .cs-eyebrow { border-radius: 10px; font-size: 0.72rem; line-height: 1.4; }
     }
   </style>
   <link rel="stylesheet" href="/css/preloader.css?v=3">
